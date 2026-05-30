@@ -1,0 +1,466 @@
+/* ============================================================================
+   Atlas — globals.css
+   Design tokens + base layer for a minimal, dark, editorial portfolio.
+   Aesthetic target: landing.love / Yuta Abe. Dark-only. Type does the work.
+   Distilled from Mobbin study of Read.cv, Savee, Contra, Bolt, Open, Quartz.
+   ----------------------------------------------------------------------------
+   Tailwind reads these vars via tailwind.config.js (rgb(var(--x) / <alpha>)).
+   Colors are stored as raw "R G B" triplets so Tailwind opacity modifiers work
+   (e.g. text-fg/60). Everything else (type, space, motion) is here as vars too.
+   ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- Color (raw R G B triplets, consumed as rgb(var(--x) / <alpha>)) --- */
+  --bg:            10 10 10;     /* #0A0A0A  near-black canvas, faint warmth   */
+  --bg-elevated:   18 18 18;     /* #121212  raised panels, overlay menu       */
+  --surface:       20 20 20;     /* #141414  cards, hovered rows               */
+  --surface-hover: 28 28 28;     /* #1C1C1C  card/row hover fill               */
+  --line:          38 38 38;     /* #262626  hairline dividers, borders        */
+  --line-strong:   56 56 56;     /* #383838  focused/active borders            */
+
+  --fg:            237 237 237;  /* #EDEDED  off-white body text               */
+  --fg-strong:     245 245 245;  /* #F5F5F5  display headings                  */
+  --muted:         122 122 122;  /* #7A7A7A  captions, meta, mono labels       */
+  --faint:         82 82 82;     /* #525252  ghosted/secondary, placeholders   */
+
+  /* Accent — quiet "bone" is the default brand accent (editorial, restrained).
+     Signal indigo is the optional high-energy accent (CTAs, metric callouts).
+     Swap --accent to --signal per-project via inline style if desired. */
+  --bone:          232 224 212;  /* #E8E0D4  warm off-white accent             */
+  --signal:        91 91 214;    /* #5B5BD6  indigo signal — links, metrics    */
+  --accent:        var(--bone);  /* active accent — points at one of the above */
+  --accent-fg:     10 10 10;     /* text color when sitting ON the accent      */
+
+  /* Feedback */
+  --positive:      120 200 140;  /* #78C88C  success / "available" dot         */
+  --focus:         var(--signal);
+
+  /* --- Typography ------------------------------------------------------ */
+  /* Font families are injected by next/font/local as --font-* on <html>.
+     Fallbacks here keep things sane before fonts load / in isolation. */
+  --font-display: var(--font-editorial), Georgia, "Times New Roman", serif;
+  --font-sans:    var(--font-grotesk), ui-sans-serif, system-ui, -apple-system,
+                  "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:    var(--font-jetbrains), ui-monospace, "SF Mono", "JetBrains Mono",
+                  Menlo, Consolas, monospace;
+
+  /* Fluid type scale — clamp(min, preferred, max). Editorial, big jumps.
+     Base body is 16→17px; display ramps hard for the kinetic hero. */
+  --text-xs:    0.75rem;                              /* 12px  mono labels      */
+  --text-sm:    0.8125rem;                            /* 13px  meta, captions   */
+  --text-base:  clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);     /* 16→17  body    */
+  --text-lg:    clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);   /* 18→22  lead    */
+  --text-xl:    clamp(1.5rem, 1.3rem + 1vw, 2rem);            /* 24→32          */
+  --text-2xl:   clamp(2rem, 1.6rem + 2vw, 3rem);             /* 32→48  section  */
+  --text-3xl:   clamp(2.75rem, 2rem + 3.75vw, 4.5rem);       /* 44→72           */
+  --text-4xl:   clamp(3.5rem, 2.2rem + 6.5vw, 7rem);         /* 56→112  hero    */
+  --text-5xl:   clamp(4.5rem, 2rem + 12.5vw, 11rem);         /* 72→176  kinetic */
+
+  /* Line-heights — tight for display, open for reading */
+  --leading-none:    0.95;
+  --leading-tight:   1.08;
+  --leading-snug:    1.25;
+  --leading-normal:  1.55;   /* editorial body — generous, per Read.cv         */
+  --leading-relaxed: 1.7;
+
+  /* Tracking — display gets negative, mono labels get wide */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.08em;
+  --tracking-label:   0.14em;  /* uppercase mono gutter labels                 */
+
+  /* --- Spacing & layout ----------------------------------------------- */
+  --space-section:  clamp(6rem, 4rem + 10vw, 12rem);  /* gap between sections  */
+  --space-block:    clamp(2.5rem, 2rem + 2vw, 4rem);  /* gap within a section  */
+
+  --container:      90rem;     /* 1440 — outer max width                       */
+  --measure:        40rem;     /* 640  — reading column (Read.cv-style)         */
+  --measure-wide:   52rem;     /* 832  — wider prose / case-study body         */
+  --gutter:         clamp(1.25rem, 0.5rem + 3.5vw, 4rem);   /* page side pad    */
+
+  --radius-sm:  4px;
+  --radius:     8px;           /* default — cards, pills, inputs               */
+  --radius-lg:  16px;
+  --radius-full: 999px;
+
+  /* Hairline border helper */
+  --border:     1px solid rgb(var(--line));
+
+  /* --- Motion --------------------------------------------------------- */
+  /* Slow and intentional — nothing bouncy. Expo/quint ease-outs.          */
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);    /* primary reveal ease   */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:    cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-soft:  cubic-bezier(0.33, 1, 0.68, 1);
+
+  --dur-fast:    0.2s;     /* hover/tap micro-interactions                     */
+  --dur-base:    0.4s;     /* color/opacity transitions                        */
+  --dur-slow:    0.7s;     /* scroll reveals, mask text                        */
+  --dur-slower:  1.1s;     /* hero / page transition covers                    */
+  --stagger:     0.08s;    /* delay step between staggered children            */
+
+  /* --- Effects -------------------------------------------------------- */
+  --grain-opacity:  0.035;     /* film-grain overlay — very low                */
+  --shadow-pop: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  --z-grain: 60; --z-cursor: 80; --z-nav: 40; --z-overlay: 50; --z-preloader: 90;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Base / reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;            /* Lenis takes over when JS is on */
+  color-scheme: dark;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100svh;
+  overflow-x: hidden;       /* Lenis horizontal-bleed guard */
+}
+
+/* When Lenis is mounted it sets data-lenis on <html>; let it own scrolling. */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;                   /* serif display reads better at 400 */
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: rgb(var(--fg-strong));
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; max-width: var(--measure); }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button { background: none; border: none; cursor: pointer; }
+
+::selection {
+  background-color: rgb(var(--accent));
+  color: rgb(var(--accent-fg));
+}
+
+/* ----------------------------------------------------------------------------
+   3. Focus & accessibility
+   -------------------------------------------------------------------------- */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip-to-content link — visually hidden until focused */
+.skip-link {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 999;
+  padding: 0.75rem 1.25rem;
+  background: rgb(var(--fg));
+  color: rgb(var(--bg));
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  transform: translateY(-120%);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+.skip-link:focus-visible { transform: translateY(0); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   4. Reduced motion — non-negotiable.
+   Render final state immediately; kill reveals, parallax, grain, cursor.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain,
+  .cursor-dot { display: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ----------------------------------------------------------------------------
+   5. Reusable component primitives (@layer components)
+   Small, composable building blocks the React components lean on.
+   -------------------------------------------------------------------------- */
+@layer components {
+
+  /* Layout container + reading measure */
+  .container-page {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .measure       { max-width: var(--measure);      margin-inline: auto; }
+  .measure-wide  { max-width: var(--measure-wide); margin-inline: auto; }
+
+  /* Mono gutter/eyebrow label — the "PROJECTS", "01 — 04", "SELECTED WORK" tag
+     seen across Contra/Savee/Open. Uppercase, wide-tracked, muted. */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+    font-weight: 500;
+  }
+
+  /* Hairline divider */
+  .hairline { height: 1px; width: 100%; background: rgb(var(--line)); border: 0; }
+
+  /* Pill button — primary (filled) / ghost (outlined). From Bolt's CTA pills. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.85em 1.4em;
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1;
+    transition: background var(--dur-base) var(--ease-out-expo),
+                color var(--dur-base) var(--ease-out-expo),
+                border-color var(--dur-base) var(--ease-out-expo),
+                transform var(--dur-fast) var(--ease-out-expo);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
+  }
+  .btn-primary:hover { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); }
+  .btn-ghost {
+    border: 1px solid rgb(var(--line-strong));
+    color: rgb(var(--fg));
+  }
+  .btn-ghost:hover { background: rgb(var(--surface-hover)); border-color: rgb(var(--fg)); }
+
+  /* Tag chip — project tech/category tags */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3em 0.7em;
+    border: 1px solid rgb(var(--line));
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    color: rgb(var(--muted));
+  }
+
+  /* Metric callout — "+40% engagement" in accent (Bolt). */
+  .metric {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-tight);
+    color: rgb(var(--accent));
+  }
+
+  /* Animated underline link — draws in from left on hover */
+  .link-underline {
+    position: relative;
+    color: rgb(var(--fg));
+    transition: color var(--dur-base) var(--ease-out-expo);
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%; height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-slow) var(--ease-out-expo);
+  }
+  .link-underline:hover { color: rgb(var(--accent)); }
+  .link-underline:hover::after { transform: scaleX(1); }
+
+  /* Form field — input / textarea. Quiet surface that lifts on focus, matching
+     the .surface + .btn token language. Pair with a .label-mono caption. */
+  .field {
+    display: block;
+    width: 100%;
+    padding: 0.85em 1em;
+    background: rgb(var(--surface));
+    border: 1px solid rgb(var(--line));
+    border-radius: var(--radius);
+    color: rgb(var(--fg-strong));
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    transition: background var(--dur-base) var(--ease-out-expo),
+                border-color var(--dur-base) var(--ease-out-expo);
+  }
+  .field::placeholder { color: rgb(var(--faint)); }
+  .field:hover { border-color: rgb(var(--line-strong)); }
+  .field:focus {
+    outline: none;
+    background: rgb(var(--surface-hover));
+    border-color: rgb(var(--fg)); /* focus-visible ring still applies for keyboard nav */
+  }
+  textarea.field { resize: vertical; min-height: 7.5rem; }
+  /* Invalid state — flagged via aria-invalid by react-hook-form. */
+  .field[aria-invalid="true"] { border-color: rgb(var(--signal)); }
+
+  /* Card surface */
+  .surface {
+    background: rgb(var(--surface));
+    border: var(--border);
+    border-radius: var(--radius);
+    transition: background var(--dur-base) var(--ease-out-expo),
+                border-color var(--dur-base) var(--ease-out-expo);
+  }
+  .surface:hover { background: rgb(var(--surface-hover)); border-color: rgb(var(--line-strong)); }
+
+  /* Big interactive list row (Contra/Quartz work index) — title + meta with a
+     surface fill on hover and a trailing arrow that slides in. */
+  .list-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1rem, 0.5rem + 1.5vw, 2rem) 0;
+    border-top: var(--border);
+    transition: color var(--dur-base) var(--ease-out-expo);
+  }
+  .list-row:hover { color: rgb(var(--fg-strong)); }
+  .list-row .row-arrow {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity var(--dur-base) var(--ease-out-expo),
+                transform var(--dur-base) var(--ease-out-expo);
+  }
+  .list-row:hover .row-arrow { opacity: 1; transform: translateX(0); }
+}
+
+/* ----------------------------------------------------------------------------
+   6. Effects — film grain, marquee, kinetic helpers (@layer utilities)
+   -------------------------------------------------------------------------- */
+@layer utilities {
+
+  /* Fixed film-grain overlay. Pair with an SVG <feTurbulence> data-uri bg.
+     Sits above content, ignores pointer, blends softly. */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-grain);
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: soft-light;
+    background-image: url("/noise.svg");   /* 200x200 turbulence tile */
+    background-repeat: repeat;
+  }
+
+  /* Display type helper — the kinetic hero / statement type */
+  .text-display {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-tighter);
+    color: rgb(var(--fg-strong));
+  }
+
+  /* Mask/clip-text reveal target — JS animates translateY from 100% inside.
+     Each line wraps in .mask-line > span. */
+  .mask-line { overflow: hidden; display: block; }
+
+  /* Marquee — infinite horizontal scroll for skills/stack. Pauses on hover. */
+  .marquee { overflow: hidden; white-space: nowrap; }
+  .marquee__track {
+    display: inline-flex;
+    gap: 3rem;
+    will-change: transform;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track { animation-play-state: paused; }
+
+  /* Default hidden state for scroll reveals (JS/Framer overrides when visible).
+     Kept here so no-JS / SSR shows content; [data-reveal] only dims with JS. */
+  .js [data-reveal] { opacity: 0; transform: translateY(1.5rem); }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* ----------------------------------------------------------------------------
+   7. Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }   /* track is duplicated 2x */
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {           /* contact clock colon / cursor dot */
+  50% { opacity: 0; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}

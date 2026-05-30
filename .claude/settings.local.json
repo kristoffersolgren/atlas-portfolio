@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mobbin__search_screens",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/work/lumen-os)",
+      "Bash(grep -E \"^\\(react-hook-form|zod|resend|@hookform\\)$\")",
+      "Bash(node *)",
+      "Bash(npx tsc *)",
+      "Bash(curl -s -o - -w \"\\\\nHTTP %{http_code}\\\\n\" -X POST http://localhost:3000/api/contact -H \"Content-Type: application/json\" -d '{\"name\":\"a\",\"email\":\"nope\",\"message\":\"hi\"}')",
+      "Bash(curl -s -o - -w \"\\\\nHTTP %{http_code}\\\\n\" -X POST http://localhost:3000/api/contact -H \"Content-Type: application/json\" -d '{\"name\":\"Jane Cooper\",\"email\":\"jane@x.com\",\"message\":\"hello there friend\",\"company\":\"botco\"}')",
+      "Bash(kill %1)",
+      "Bash(curl -s -o - -w \"\\\\nHTTP %{http_code}\\\\n\" -X POST http://localhost:3000/api/contact -H \"Content-Type: application/json\" -d '{\"name\":\"a\",\"email\":\"jane@x.com\",\"message\":\"hello there friend\"}')",
+      "Bash(curl -s -o /tmp/lumen-og.png \"http://localhost:3000/work/lumen-os/opengraph-image\")",
+      "Bash(curl -s -o /tmp/root-og.png \"http://localhost:3000/opengraph-image\")",
+      "Read(//tmp/**)"
+    ]
+  }
+}
